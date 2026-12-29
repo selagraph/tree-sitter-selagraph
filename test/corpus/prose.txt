@@ -1,0 +1,40 @@
+==================
+Prose starting with keywords
+==================
+
+repeat the measurement
+template the table
+view of the data
+if the grain is broken:
+for each grain of rice:
+
+---
+
+(source_file
+  (paragraph
+    (keyword)
+    (name)
+    (name))
+  (paragraph
+    (keyword)
+    (name)
+    (name))
+  (paragraph
+    (keyword)
+    (name)
+    (name)
+    (keyword))
+  (paragraph
+    (keyword)
+    (name)
+    (name)
+    (name)
+    (name)
+    (punctuation))
+  (paragraph
+    (keyword)
+    (name)
+    (name)
+    (name)
+    (name)
+    (punctuation)))

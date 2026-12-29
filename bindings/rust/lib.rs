@@ -35,7 +35,7 @@ mod tests {
         parser
             .set_language(&super::LANGUAGE.into())
             .expect("Error loading Selagraph parser");
-        let tree = parser.parse("~~ Scope\ntype: demo.section\n").unwrap();
+        let tree = parser.parse("~~ Scope\ntype: demo.section\n", None).unwrap();
         assert!(!tree.root_node().has_error());
     }
 }

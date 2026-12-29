@@ -33,6 +33,10 @@ module.exports = grammar({
     [$.quantity, $._inline_value_atom],
     [$.for_head, $.keyword],
     [$.if_head, $.keyword],
+    [$.template_head, $.keyword],
+    [$.view_head, $.keyword],
+    [$.repeat_head, $.keyword],
+    [$.else_head, $.keyword],
   ],
 
   rules: {
@@ -266,13 +270,13 @@ module.exports = grammar({
 
     component_head: $ => field('name', $.name),
 
-    template_head: $ => prec(2, seq(
+    template_head: $ => seq(
       'template',
       field('name', $.name),
       field('parameters', $.parameter_list),
       '->',
       field('return_type', $.name),
-    )),
+    ),
 
     parameter_list: $ => seq(
       '(',
@@ -286,7 +290,7 @@ module.exports = grammar({
       field('type', $.name),
     ),
 
-    view_head: $ => prec(2, seq('view', field('type', $.name))),
+    view_head: $ => seq('view', field('type', $.name)),
 
     for_head: $ => seq(
       'for',
@@ -300,15 +304,15 @@ module.exports = grammar({
       )),
     ),
 
-    repeat_head: $ => prec(2, seq(
+    repeat_head: $ => seq(
       'repeat',
       field('count', $.expression),
       'as',
       field('variable', $.name),
-    )),
+    ),
 
     if_head: $ => seq('if', field('condition', $.expression)),
-    else_head: $ => prec(2, 'else'),
+    else_head: $ => 'else',
 
     // A typed block: `{` alone on its line, the body, `}` alone on its line.
     typed_block: $ => seq(
