@@ -1,0 +1,121 @@
+==================
+Phrase, list and map values
+==================
+
+title: Cereals and cereal products
+levels: [public, internal, confidential]
+title: { en: "Rice", fr: "Riz" }
+data: 2.5 ± 0.1 µg
+
+---
+
+(source_file
+  (declaration
+    (name)
+    (phrase
+      (name)
+      (keyword)
+      (name)
+      (name)))
+  (declaration
+    (name)
+    (list_literal
+      (name)
+      (name)
+      (name)))
+  (declaration
+    (name)
+    (map_literal
+      (inline_entries
+        (inline_entry
+          (name)
+          (string))
+        (inline_entry
+          (name)
+          (string)))))
+  (declaration
+    (name)
+    (phrase
+      (quantity
+        (number)
+        (number)
+        (name)))))
+
+==================
+Expression and text block values
+==================
+
+let answer = count(sections) + 1
+description: |
+  A text block
+  with two lines
+
+---
+
+(source_file
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (name))
+                            (argument
+                              (expression
+                                (pipeline
+                                  (or_expression
+                                    (and_expression
+                                      (coalesce_expression
+                                        (compare_expression
+                                          (in_expression
+                                            (additive_expression
+                                              (multiplicative_expression
+                                                (power_expression
+                                                  (unary_expression
+                                                    (postfix_expression
+                                                      (primary_expression
+                                                        (name)))))))))))))))))))
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (number)))))))))))))))
+  (declaration
+    (name)
+    (text_block
+      (text_block_line)
+      (text_block_line))))
+
+==================
+Map block value
+==================
+
+title: {
+  en: "Rice"
+  fr: "Riz"
+}
+
+---
+
+(source_file
+  (declaration
+    (name)
+    (map_block
+      (declaration
+        (name)
+        (phrase
+          (string)))
+      (declaration
+        (name)
+        (phrase
+          (string))))))

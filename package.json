@@ -1,0 +1,47 @@
+{
+  "name": "tree-sitter-selagraph",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for Selagraph syntax v2",
+  "repository": "https://github.com/selagraph/tree-sitter-selagraph",
+  "license": "MIT",
+  "main": "bindings/node",
+  "keywords": [
+    "tree-sitter",
+    "selagraph",
+    "parser"
+  ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "queries/",
+    "syntaxes/",
+    "src/",
+    "bindings/",
+    "binding.gyp",
+    "linguist/"
+  ],
+  "scripts": {
+    "build": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse",
+    "highlight": "tree-sitter highlight",
+    "syntaxes": "node tools/generate-syntaxes.mjs"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.0.0",
+    "node-gyp-build": "^4.8.0"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.27.3"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "gypfile": true,
+  "types": "bindings/node/index.d.ts"
+}

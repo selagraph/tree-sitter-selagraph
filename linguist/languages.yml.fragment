@@ -1,0 +1,14 @@
+# Entry for lib/linguist/languages.yml (alphabetical position).
+# linguist assigns language_id when the entry is merged.
+Selagraph:
+  type: programming
+  color: "#2e7d6b"
+  extensions:
+    - ".sel"
+  tm_scope: source.selagraph
+  ace_mode: text
+  codemirror_mode: null
+  interpreters: []
+  group: null
+  wrap: false
+  language_id: null

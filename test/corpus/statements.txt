@@ -1,0 +1,24 @@
+==================
+Use, include and data
+==================
+
+use rice from "models/rice.selm"
+use relaton
+include "common.sel" as common
+data limits from "limits.yaml" as limit-set
+
+---
+
+(source_file
+  (statement
+    (name)
+    (string))
+  (statement
+    (name))
+  (statement
+    (string)
+    (name))
+  (statement
+    (name)
+    (string)
+    (name)))

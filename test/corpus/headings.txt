@@ -1,0 +1,67 @@
+==================
+Titled heading
+==================
+
+~~ Scope
+type: demo.section
+
+---
+
+(source_file
+  (heading
+    (title
+      (name)))
+  (declaration
+    (name)
+    (phrase
+      (name))))
+
+==================
+Untitled heading with declaration head
+==================
+
+~~
+type: demo.section
+title-from: demo.foreword
+
+---
+
+(source_file
+  (heading)
+  (declaration
+    (name)
+    (phrase
+      (name)))
+  (declaration
+    (name)
+    (phrase
+      (name))))
+
+==================
+Over-deep heading
+==================
+
+~~~~~~~ Too deep
+
+---
+
+(source_file
+  (bad_heading
+    (title
+      (name)
+      (name))))
+
+==================
+Document title
+==================
+
+= The document title
+
+---
+
+(source_file
+  (document_title
+    (title
+      (name)
+      (name)
+      (name))))

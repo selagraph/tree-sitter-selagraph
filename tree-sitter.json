@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "selagraph",
+      "camelcase": "Selagraph",
+      "title": "Selagraph",
+      "scope": "source.selagraph",
+      "path": ".",
+      "file-types": [
+        "sel"
+      ],
+      "injection-regex": "^selagraph$",
+      "class-name": "TreeSitterSelagraph",
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Selagraph syntax v2",
+    "authors": [
+      {
+        "name": "Selagraph maintainers",
+        "url": "https://www.selagraph.org"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/selagraph/tree-sitter-selagraph",
+      "homepage": "https://www.selagraph.org"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": true,
+    "python": false,
+    "rust": true,
+    "swift": false
+  }
+}

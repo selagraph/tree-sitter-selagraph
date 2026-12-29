@@ -1,0 +1,19 @@
+use rice from "models/rice.selm"
+use relaton
+
+~~ Scope
+type: rice.limit
+
+The moisture content shall not exceed 15 %.
+
+{
+type: rice.sample
+id: sample-1
+mass: 2.5 µg
+moisture: 15 %
+}
+
+| term | definition |
+| paddy | rice in the husk |
+
+assert count(sections) >= 1

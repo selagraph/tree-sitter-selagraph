@@ -1,0 +1,17 @@
+==================
+Code fence
+==================
+
+```ruby
+limit = 15.0
+puts "The limit is #{limit} %"
+```
+
+---
+
+(source_file
+  (code_fence
+    (name)
+    (code_block_content
+      (code_line)
+      (code_line))))

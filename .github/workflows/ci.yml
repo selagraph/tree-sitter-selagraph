@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx tree-sitter generate
+      - run: git diff --exit-code src/grammar.json src/parser.c src/node-types.json
+      - run: npx tree-sitter test
+      - run: node tools/generate-syntaxes.mjs
+      - run: git diff --exit-code syntaxes/
+      - name: Node binding
+        run: |
+          npx node-gyp rebuild
+          node bindings/node/binding_test.js
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test

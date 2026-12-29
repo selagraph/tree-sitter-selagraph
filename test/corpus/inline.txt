@@ -1,0 +1,75 @@
+==================
+Inline construct and interpolation
+==================
+
+The mass fraction is given in { xref(#annex-a-data) }.
+The limit is { moisture }.
+{ type: math.formula, surface: asciimath | t_90 = 0.5 / sigma }
+{ type: index-term, term: "rice" | } is the seed.
+
+---
+
+(source_file
+  (paragraph
+    (name)
+    (name)
+    (name)
+    (name)
+    (name)
+    (keyword)
+    (interpolation
+      (name)
+      (reference))
+    (punctuation))
+  (paragraph
+    (name)
+    (keyword)
+    (name)
+    (interpolation
+      (name))
+    (punctuation))
+  (paragraph
+    (inline_construct
+      (name)
+      (inline_entry
+        (name)
+        (name))
+      (inline_text)))
+  (paragraph
+    (inline_construct
+      (name)
+      (inline_entry
+        (name)
+        (string))
+      (inline_text))
+    (name)
+    (name)
+    (name)
+    (punctuation)))
+
+==================
+Annotation marks
+==================
+
+子曰{1}學{/1}而時習之
+{1|pron|學而|xué ér}
+
+---
+
+(source_file
+  (paragraph
+    (name)
+    (interpolation
+      (number))
+    (name)
+    (interpolation
+      (word)
+      (number))
+    (name))
+  (paragraph
+    (interpolation
+      (number)
+      (name)
+      (name)
+      (name)
+      (name))))

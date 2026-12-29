@@ -1,0 +1,34 @@
+==================
+Tables, lists and anchors
+==================
+
+[[sample-1]]
+* first item
+- second item
+1. numbered item
+
+| term | definition | source |
+| paddy | rice in the husk | ISO 7301 |
+
+---
+
+(source_file
+  (anchor
+    (name))
+  (list_item
+    (name)
+    (name))
+  (list_item
+    (name)
+    (name))
+  (list_item
+    (name)
+    (name))
+  (table_row
+    (table_cell)
+    (table_cell)
+    (table_cell))
+  (table_row
+    (table_cell)
+    (table_cell)
+    (table_cell)))

@@ -1,0 +1,107 @@
+==================
+Typed block
+==================
+
+{
+type: rice.sample
+id: sample-1
+mass: 2.5 µg
+}
+
+---
+
+(source_file
+  (typed_block
+    (declaration
+      (name)
+      (phrase
+        (name)))
+    (declaration
+      (name)
+      (phrase
+        (name)))
+    (declaration
+      (name)
+      (phrase
+        (quantity
+          (number)
+          (name))))))
+
+==================
+Nested typed block
+==================
+
+{
+type: rice.sample
+moisture: 15 %
+
+{
+type: rice.grain
+variety: indica
+}
+}
+
+---
+
+(source_file
+  (typed_block
+    (declaration
+      (name)
+      (phrase
+        (name)))
+    (declaration
+      (name)
+      (phrase
+        (quantity
+          (number)
+          (word))))
+    (typed_block
+      (declaration
+        (name)
+        (phrase
+          (name)))
+      (declaration
+        (name)
+        (phrase
+          (name))))))
+
+==================
+Component group and one-line group
+==================
+
+collection {
+  id: selagraph-specs
+  publisher: Selagraph
+}
+
+designation { text: paddy, locale: "en", status: preferred }
+
+---
+
+(source_file
+  (group_block
+    (group_head
+      (component_head
+        (name)))
+    (declaration
+      (name)
+      (phrase
+        (name)))
+    (declaration
+      (name)
+      (phrase
+        (name))))
+  (group_block
+    (group_head
+      (component_head
+        (name)))
+    (inline_entries
+      (inline_entry
+        (name)
+        (name))
+      (inline_entry
+        (name)
+        (string))
+      (inline_entry
+        (name)
+        (name)))))
