@@ -38,3 +38,25 @@ for each grain of rice:
     (name)
     (name)
     (punctuation)))
+
+==================
+Prose starting with use
+==================
+
+use is not an import here; it is text.
+
+---
+
+(source_file
+  (paragraph
+    (keyword)
+    (name)
+    (keyword)
+    (name)
+    (name)
+    (name)
+    (punctuation)
+    (name)
+    (name)
+    (name)
+    (punctuation)))

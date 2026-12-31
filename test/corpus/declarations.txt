@@ -119,3 +119,35 @@ title: {
         (name)
         (phrase
           (string))))))
+
+==================
+Nested map and multi-line list
+==================
+
+data: {
+  items: [
+    { key: value, nested: { a: 1 } }
+  ]
+}
+
+---
+
+(source_file
+  (declaration
+    (name)
+    (map_block
+      (declaration
+        (name)
+        (list_literal
+          (map_literal
+            (inline_entries
+              (inline_entry
+                (name)
+                (name))
+              (inline_entry
+                (name)
+                (map_literal
+                  (inline_entries
+                    (inline_entry
+                      (name)
+                      (number))))))))))))

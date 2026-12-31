@@ -35,7 +35,7 @@ contexts:
     - match: '^(\s*)([*+-]|\d+\.)(?=\s)'
       captures:
         2: punctuation.definition.list.selagraph
-    - match: '^(\s*)(use|include|data|let|assert|template|view|for|repeat|if|else)\b'
+    - match: '^(\s*)(use|include|data|let|assert|template|view|fn|rule|for|repeat|if|else)\b'
       captures:
         2: keyword.control.selagraph
     - match: '^(\s*)(type|id|nesting)(\s*)(:)'
@@ -66,7 +66,7 @@ contexts:
         1: punctuation.definition.interpolation.begin.selagraph
         2: variable.other.interpolation.selagraph
         3: punctuation.definition.interpolation.end.selagraph
-    - match: '\b(use|include|data|let|assert|template|view|for|repeat|if|else|then|match|where|in|as|from|limit|not|and|or|mod)\b'
+    - match: '\b(use|include|data|let|assert|template|view|fn|rule|for|repeat|if|else|then|match|where|in|as|from|limit|offset|reversed|not|and|or|mod)\b'
       scope: keyword.control.selagraph
     - match: '\b(true|false)\b'
       scope: constant.language.boolean.selagraph
@@ -74,7 +74,7 @@ contexts:
       scope: constant.language.nil.selagraph
     - match: '\b\d{4}-\d{2}-\d{2}\b'
       scope: constant.other.date.selagraph
-    - match: '(-?\d+(?:\.\d+)?)(\s*±\s*-?\d+(?:\.\d+)?)?(\s*(?:%|°[A-Za-z]?|[A-Za-zµμ][A-Za-z0-9µμ/°%-]*))?'
+    - match: '(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(\s*±\s*-?\d+(?:\.\d+)?)?(\s*(?:%|°[A-Za-z]?|[A-Za-zµμ][A-Za-z0-9µμ/°%-]*))?'
       scope: constant.numeric.selagraph
       captures:
         1: constant.numeric.selagraph
@@ -84,8 +84,10 @@ contexts:
       scope: string.quoted.double.selagraph
     - match: '#[A-Za-z_][A-Za-z0-9_.-]*(?:#[A-Za-z_][A-Za-z0-9_.-]*)?'
       scope: variable.other.reference.selagraph
-    - match: '\|>|==|!=|<=|>=|~=|<:|\?\?|->'
+    - match: '\|>|==|!=|<=|>=|~=|<:|\?\?|->|\.\.<|\.\.|\?\.'
       scope: keyword.operator.selagraph
+    - match: '\\.'
+      scope: constant.character.escape.selagraph
     - match: '[+*/^=<>?]'
       scope: keyword.operator.selagraph
     - match: '\|'

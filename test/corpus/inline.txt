@@ -73,3 +73,23 @@ Annotation marks
       (name)
       (name)
       (name))))
+
+==================
+Escaped characters in prose
+==================
+
+A literal brace is written \{ and \}.
+
+---
+
+(source_file
+  (paragraph
+    (name)
+    (name)
+    (name)
+    (name)
+    (name)
+    (escape)
+    (keyword)
+    (escape)
+    (punctuation)))
