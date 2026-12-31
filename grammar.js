@@ -32,7 +32,6 @@ module.exports = grammar({
     [$.component_head, $._inline_piece],
     [$.quantity, $._inline_value_atom],
     [$.for_head, $.keyword],
-    [$.if_head, $.keyword],
     [$.template_head, $.keyword],
     [$.fn_head, $.keyword],
     [$.rule_head, $.keyword],
@@ -42,6 +41,9 @@ module.exports = grammar({
     [$.parameter, $.primary_expression],
     [$.statement, $.keyword],
     [$.keyword, $.inline_construct],
+    [$._block_primary, $._inline_piece],
+    [$.if_head, $.keyword, $.if_expression],
+    [$.keyword, $.match_expression],
   ],
 
   rules: {
@@ -60,6 +62,7 @@ module.exports = grammar({
       $.declaration,
       $.group_block,
       $.typed_block,
+      $.expression_block,
       $.paragraph,
     ),
 
@@ -93,8 +96,8 @@ module.exports = grammar({
       '[',
       repeat($._eol),
       optional(seq(
-        $._inline_value,
-        repeat(seq(',', repeat($._eol), $._inline_value)),
+        $.expression,
+        repeat(seq(',', repeat($._eol), $.expression)),
         repeat($._eol),
       )),
       ']',
@@ -103,6 +106,12 @@ module.exports = grammar({
     map_literal: $ => seq(
       '{',
       optional($.inline_entries),
+      '}',
+    ),
+
+    block_argument: $ => seq(
+      '{',
+      repeat1($._interp_piece),
       '}',
     ),
 
@@ -361,6 +370,153 @@ module.exports = grammar({
 
     // ---- paragraphs and inline content -------------------------------------
 
+    // A standalone expression block: an expression as a line of its own, such
+    // as a top-level `match`, an `if … then … else …`, a call or a comparison.
+    // A bare name or literal stays prose, and a braced line stays an inline
+    // construct or an interpolation, so the block starts at a non-brace
+    // primary expression.
+    expression_block: $ => seq(
+      alias($._block_expression, $.expression),
+      $._eol,
+    ),
+
+    _block_expression: $ => choice(
+      $.match_expression,
+      $.if_expression,
+      $.lambda_expression,
+      $._block_postfix,
+      $._block_power_op,
+      $._block_multiplicative_op,
+      $._block_additive_op,
+      $._block_range,
+      $._block_in_op,
+      $._block_compare_op,
+      $._block_coalesce_op,
+      $._block_and_op,
+      $._block_or_op,
+      $._block_pipeline_op,
+    ),
+
+    _block_primary: $ => choice(
+      $.string,
+      $.raw_string,
+      $.quantity,
+      $.number,
+      $.date,
+      $.boolean,
+      $.nil,
+      $.reference,
+      $.name,
+      seq('(', $.expression, ')'),
+    ),
+
+    _block_postfix: $ => prec.left(seq(
+      $._block_primary,
+      repeat1($._postfix_operator),
+    )),
+
+    _block_unary: $ => prec(1, choice(
+      seq(choice('-', 'not'), $.unary_expression),
+      $._block_postfix,
+    )),
+
+    _block_power: $ => prec.right(seq(
+      $._block_unary,
+      repeat(seq('^', $.unary_expression)),
+    )),
+
+    _block_power_op: $ => prec.right(seq(
+      $._block_unary,
+      repeat1(seq('^', $.unary_expression)),
+    )),
+
+    _block_multiplicative: $ => prec.left(seq(
+      $._block_power,
+      repeat(seq(choice('*', '/', 'mod'), $.power_expression)),
+    )),
+
+    _block_multiplicative_op: $ => prec.left(seq(
+      $._block_power,
+      repeat1(seq(choice('*', '/', 'mod'), $.power_expression)),
+    )),
+
+    _block_additive: $ => prec.left(seq(
+      $._block_multiplicative,
+      repeat(seq(choice('+', '-'), $.multiplicative_expression)),
+    )),
+
+    _block_additive_op: $ => prec.left(seq(
+      $._block_multiplicative,
+      repeat1(seq(choice('+', '-'), $.multiplicative_expression)),
+    )),
+
+    _block_range: $ => prec(1, seq(
+      $._block_additive,
+      choice('..', '..<'),
+      $.additive_expression,
+    )),
+
+    _block_in: $ => prec.left(seq(
+      choice($._block_additive, $._block_range),
+      optional(seq(optional('not'), 'in', $._range_expression)),
+    )),
+
+    _block_in_op: $ => prec.left(seq(
+      choice($._block_additive, $._block_range),
+      optional('not'),
+      'in',
+      $._range_expression,
+    )),
+
+    _block_compare: $ => prec.left(seq(
+      $._block_in,
+      optional(seq(
+        choice('==', '!=', '<=', '>=', '<', '>', '<:', '~='),
+        $.in_expression,
+      )),
+    )),
+
+    _block_compare_op: $ => prec.left(seq(
+      $._block_in,
+      choice('==', '!=', '<=', '>=', '<', '>', '<:', '~='),
+      $.in_expression,
+    )),
+
+    _block_coalesce: $ => prec.left(seq(
+      $._block_compare,
+      repeat(seq('??', $.compare_expression)),
+    )),
+
+    _block_coalesce_op: $ => prec.left(seq(
+      $._block_compare,
+      repeat1(seq('??', $.compare_expression)),
+    )),
+
+    _block_and: $ => prec.left(seq(
+      $._block_coalesce,
+      repeat(seq('and', $.coalesce_expression)),
+    )),
+
+    _block_and_op: $ => prec.left(seq(
+      $._block_coalesce,
+      repeat1(seq('and', $.coalesce_expression)),
+    )),
+
+    _block_or: $ => prec.left(seq(
+      $._block_and,
+      repeat(seq('or', $.and_expression)),
+    )),
+
+    _block_or_op: $ => prec.left(seq(
+      $._block_and,
+      repeat1(seq('or', $.and_expression)),
+    )),
+
+    _block_pipeline_op: $ => prec.left(seq(
+      $._block_or,
+      repeat1(seq('|>', $.or_expression)),
+    )),
+
     paragraph: $ => seq(
       repeat1($._inline_piece),
       $._eol,
@@ -411,9 +567,16 @@ module.exports = grammar({
     // `{/1}` and prose containing braces remain valid.
     interpolation: $ => prec(1, seq(
       '{',
-      repeat1($._interp_token),
+      repeat1($._interp_piece),
       '}',
     )),
+
+    // A brace span inside an interpolation: a nested braced expression or the
+    // block parameter of a template call.
+    _interp_piece: $ => choice(
+      $._interp_token,
+      $.block_argument,
+    ),
 
     _interp_token: $ => choice(
       $.string,
