@@ -268,3 +268,876 @@ view iso-standard.term {
       (name)
       (phrase
         (name)))))
+
+==================
+Expression values, coalescing and pipelines
+==================
+
+count: = sections where type ~= "*.clause" |> count
+label: = { type: strong | the label }
+let fallback = a ?? "default"
+terms |> map((t) -> t.designation) |> join(", ")
+
+---
+
+(source_file
+  (declaration
+    (name)
+    (expression_value
+      (expression
+        (pipeline
+          (or_expression
+            (and_expression
+              (coalesce_expression
+                (compare_expression
+                  (in_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (name))
+                              (expression
+                                (pipeline
+                                  (or_expression
+                                    (and_expression
+                                      (coalesce_expression
+                                        (compare_expression
+                                          (in_expression
+                                            (additive_expression
+                                              (multiplicative_expression
+                                                (power_expression
+                                                  (unary_expression
+                                                    (postfix_expression
+                                                      (primary_expression
+                                                        (name))))))))))))))))))))
+                  (in_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (string))))))))))))
+          (or_expression
+            (and_expression
+              (coalesce_expression
+                (compare_expression
+                  (in_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (name))))))))))))))))
+  (declaration
+    (name)
+    (expression_value
+      (expression
+        (pipeline
+          (or_expression
+            (and_expression
+              (coalesce_expression
+                (compare_expression
+                  (in_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (inline_construct
+                                  (name)
+                                  (inline_text)))))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (name)))))))))
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (string)))))))))))))))
+  (paragraph
+    (name)
+    (punctuation)
+    (punctuation)
+    (name)
+    (punctuation)
+    (punctuation)
+    (name)
+    (punctuation)
+    (punctuation)
+    (punctuation)
+    (name)
+    (punctuation)
+    (punctuation)
+    (punctuation)
+    (name)
+    (punctuation)
+    (string)
+    (punctuation)))
+
+==================
+If and lambda expressions
+==================
+
+let status = if count(sections) > 0 then "nonempty" else "empty"
+let titles = terms |> map((t) -> t.designation)
+
+---
+
+(source_file
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (if_expression
+                                (expression
+                                  (pipeline
+                                    (or_expression
+                                      (and_expression
+                                        (coalesce_expression
+                                          (compare_expression
+                                            (in_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (power_expression
+                                                    (unary_expression
+                                                      (postfix_expression
+                                                        (primary_expression
+                                                          (name))
+                                                        (argument
+                                                          (expression
+                                                            (pipeline
+                                                              (or_expression
+                                                                (and_expression
+                                                                  (coalesce_expression
+                                                                    (compare_expression
+                                                                      (in_expression
+                                                                        (additive_expression
+                                                                          (multiplicative_expression
+                                                                            (power_expression
+                                                                              (unary_expression
+                                                                                (postfix_expression
+                                                                                  (primary_expression
+                                                                                    (name)))))))))))))))))))))
+                                            (in_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (power_expression
+                                                    (unary_expression
+                                                      (postfix_expression
+                                                        (primary_expression
+                                                          (number))))))))))))))
+                                (expression
+                                  (pipeline
+                                    (or_expression
+                                      (and_expression
+                                        (coalesce_expression
+                                          (compare_expression
+                                            (in_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (power_expression
+                                                    (unary_expression
+                                                      (postfix_expression
+                                                        (primary_expression
+                                                          (string))))))))))))))
+                                (expression
+                                  (pipeline
+                                    (or_expression
+                                      (and_expression
+                                        (coalesce_expression
+                                          (compare_expression
+                                            (in_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (power_expression
+                                                    (unary_expression
+                                                      (postfix_expression
+                                                        (primary_expression
+                                                          (string)))))))))))))))))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (name))))))))))))
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (name))
+                            (argument
+                              (expression
+                                (pipeline
+                                  (or_expression
+                                    (and_expression
+                                      (coalesce_expression
+                                        (compare_expression
+                                          (in_expression
+                                            (additive_expression
+                                              (multiplicative_expression
+                                                (power_expression
+                                                  (unary_expression
+                                                    (postfix_expression
+                                                      (primary_expression
+                                                        (lambda_expression
+                                                          (parameter_list
+                                                            (parameter
+                                                              (name)))
+                                                          (expression
+                                                            (pipeline
+                                                              (or_expression
+                                                                (and_expression
+                                                                  (coalesce_expression
+                                                                    (compare_expression
+                                                                      (in_expression
+                                                                        (additive_expression
+                                                                          (multiplicative_expression
+                                                                            (power_expression
+                                                                              (unary_expression
+                                                                                (postfix_expression
+                                                                                  (primary_expression
+                                                                                    (name)))))))))))))))))))))))))))))))))))))))))))
+
+==================
+Match expressions
+==================
+
+let label = match kind {
+  "clause" -> "Clause"
+  "annex" -> "Annex"
+  else -> kind
+}
+let short = match kind { "clause" -> "Clause", else -> kind }
+
+---
+
+(source_file
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (match_expression
+                                (expression
+                                  (pipeline
+                                    (or_expression
+                                      (and_expression
+                                        (coalesce_expression
+                                          (compare_expression
+                                            (in_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (power_expression
+                                                    (unary_expression
+                                                      (postfix_expression
+                                                        (primary_expression
+                                                          (name))))))))))))))
+                                (match_case
+                                  (pattern
+                                    (string))
+                                  (expression
+                                    (pipeline
+                                      (or_expression
+                                        (and_expression
+                                          (coalesce_expression
+                                            (compare_expression
+                                              (in_expression
+                                                (additive_expression
+                                                  (multiplicative_expression
+                                                    (power_expression
+                                                      (unary_expression
+                                                        (postfix_expression
+                                                          (primary_expression
+                                                            (string)))))))))))))))
+                                (match_case
+                                  (pattern
+                                    (string))
+                                  (expression
+                                    (pipeline
+                                      (or_expression
+                                        (and_expression
+                                          (coalesce_expression
+                                            (compare_expression
+                                              (in_expression
+                                                (additive_expression
+                                                  (multiplicative_expression
+                                                    (power_expression
+                                                      (unary_expression
+                                                        (postfix_expression
+                                                          (primary_expression
+                                                            (string)))))))))))))))
+                                (match_case
+                                  (expression
+                                    (pipeline
+                                      (or_expression
+                                        (and_expression
+                                          (coalesce_expression
+                                            (compare_expression
+                                              (in_expression
+                                                (additive_expression
+                                                  (multiplicative_expression
+                                                    (power_expression
+                                                      (unary_expression
+                                                        (postfix_expression
+                                                          (primary_expression
+                                                            (name))))))))))))))))))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (match_expression
+                                (expression
+                                  (pipeline
+                                    (or_expression
+                                      (and_expression
+                                        (coalesce_expression
+                                          (compare_expression
+                                            (in_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (power_expression
+                                                    (unary_expression
+                                                      (postfix_expression
+                                                        (primary_expression
+                                                          (name))))))))))))))
+                                (match_case
+                                  (pattern
+                                    (string))
+                                  (expression
+                                    (pipeline
+                                      (or_expression
+                                        (and_expression
+                                          (coalesce_expression
+                                            (compare_expression
+                                              (in_expression
+                                                (additive_expression
+                                                  (multiplicative_expression
+                                                    (power_expression
+                                                      (unary_expression
+                                                        (postfix_expression
+                                                          (primary_expression
+                                                            (string)))))))))))))))
+                                (match_case
+                                  (expression
+                                    (pipeline
+                                      (or_expression
+                                        (and_expression
+                                          (coalesce_expression
+                                            (compare_expression
+                                              (in_expression
+                                                (additive_expression
+                                                  (multiplicative_expression
+                                                    (power_expression
+                                                      (unary_expression
+                                                        (postfix_expression
+                                                          (primary_expression
+                                                            (name)))))))))))))))))))))))))))))))
+
+==================
+Match on a type
+==================
+
+title: = match node {
+  node <: iso-standard.section -> node.title
+  else -> ""
+}
+
+---
+
+(source_file
+  (declaration
+    (name)
+    (expression_value
+      (expression
+        (pipeline
+          (or_expression
+            (and_expression
+              (coalesce_expression
+                (compare_expression
+                  (in_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (match_expression
+                                  (expression
+                                    (pipeline
+                                      (or_expression
+                                        (and_expression
+                                          (coalesce_expression
+                                            (compare_expression
+                                              (in_expression
+                                                (additive_expression
+                                                  (multiplicative_expression
+                                                    (power_expression
+                                                      (unary_expression
+                                                        (postfix_expression
+                                                          (primary_expression
+                                                            (name))))))))))))))
+                                  (match_case
+                                    (pattern
+                                      (type_pattern
+                                        (name)
+                                        (name)))
+                                    (expression
+                                      (pipeline
+                                        (or_expression
+                                          (and_expression
+                                            (coalesce_expression
+                                              (compare_expression
+                                                (in_expression
+                                                  (additive_expression
+                                                    (multiplicative_expression
+                                                      (power_expression
+                                                        (unary_expression
+                                                          (postfix_expression
+                                                            (primary_expression
+                                                              (name)))))))))))))))
+                                  (match_case
+                                    (expression
+                                      (pipeline
+                                        (or_expression
+                                          (and_expression
+                                            (coalesce_expression
+                                              (compare_expression
+                                                (in_expression
+                                                  (additive_expression
+                                                    (multiplicative_expression
+                                                      (power_expression
+                                                        (unary_expression
+                                                          (postfix_expression
+                                                            (primary_expression
+                                                              (string))))))))))))))))))))))))))))))))
+
+==================
+For loop modifiers
+==================
+
+for s in sections where s.obligation == "normative" {
+  ~~ { s.title }
+}
+for s in sections limit: 3 {
+}
+for s in sections offset: 1 {
+}
+for s in sections reversed {
+}
+for s in sections where s.obligation == "normative" limit: 3 offset: 1 reversed {
+}
+
+---
+
+(source_file
+  (group_block
+    (group_head
+      (for_head
+        (name)
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name))))))))))))))
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name))))))))
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (string))))))))))))))))
+    (heading
+      (title
+        (interpolation
+          (name)))))
+  (group_block
+    (group_head
+      (for_head
+        (name)
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name))))))))))))))
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (number)))))))))))))))))
+  (group_block
+    (group_head
+      (for_head
+        (name)
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name))))))))))))))
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (number)))))))))))))))))
+  (group_block
+    (group_head
+      (for_head
+        (name)
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name)))))))))))))))))
+  (group_block
+    (group_head
+      (for_head
+        (name)
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name))))))))))))))
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (name))))))))
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (string))))))))))))))
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (number))))))))))))))
+        (expression
+          (pipeline
+            (or_expression
+              (and_expression
+                (coalesce_expression
+                  (compare_expression
+                    (in_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (power_expression
+                            (unary_expression
+                              (postfix_expression
+                                (primary_expression
+                                  (number))))))))))))))))))
+
+==================
+Functions, rules, ranges and path steps
+==================
+
+fn clause-count(s: iso-standard.section) -> number {
+  count(s.sections[? type ~= "*.clause"])
+}
+rule abbreviations {
+  term: s.term
+}
+let r = 1..10
+let r2 = 1..<10
+let chained = a?.b
+let all = parent.*
+let n = 6.022e23
+
+---
+
+(source_file
+  (group_block
+    (group_head
+      (fn_head
+        (name)
+        (parameter_list
+          (parameter
+            (name)
+            (name)))
+        (name)))
+    (paragraph
+      (name)
+      (punctuation)
+      (name)
+      (punctuation)
+      (punctuation)
+      (keyword)
+      (punctuation)
+      (punctuation)
+      (string)
+      (punctuation)
+      (punctuation)))
+  (group_block
+    (group_head
+      (rule_head
+        (name)))
+    (declaration
+      (name)
+      (phrase
+        (name))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (number)))))))
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (number))))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (number)))))))
+                    (additive_expression
+                      (multiplicative_expression
+                        (power_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (number))))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (name))
+                            (name))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (name)))))))))))))))
+  (statement
+    (name)
+    (expression
+      (pipeline
+        (or_expression
+          (and_expression
+            (coalesce_expression
+              (compare_expression
+                (in_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (power_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (number))))))))))))))))

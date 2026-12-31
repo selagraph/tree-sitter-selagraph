@@ -16,7 +16,7 @@ const NAME = /[A-Za-z_\p{L}][A-Za-z0-9_\-\p{L}]*(\.[A-Za-z_\p{L}][A-Za-z0-9_\-\p
 const WORD = /[^\s{}\[\]()"'`~*#|,.:;=<>+\-?!\\\p{L}0-9]+/;
 
 // Expression operators and inline punctuation.
-const PUNCT = /[.,:;=+\-*\/<>?!\\^~]/;
+const PUNCT = /[.,:;=+\-*\/<>?!\\^~\[\]()`|]/;
 
 module.exports = grammar({
   name: 'selagraph',
@@ -34,9 +34,14 @@ module.exports = grammar({
     [$.for_head, $.keyword],
     [$.if_head, $.keyword],
     [$.template_head, $.keyword],
+    [$.fn_head, $.keyword],
+    [$.rule_head, $.keyword],
     [$.view_head, $.keyword],
     [$.repeat_head, $.keyword],
     [$.else_head, $.keyword],
+    [$.parameter, $.primary_expression],
+    [$.statement, $.keyword],
+    [$.keyword, $.inline_construct],
   ],
 
   rules: {
@@ -70,8 +75,10 @@ module.exports = grammar({
 
     string: $ => /"([^"\\\n\r]|\\.)*"/,
     raw_string: $ => /r"[^"\n\r]*"/,
+    // A backslash makes the following character literal text.
+    escape: $ => /\\[^\n\r]/,
 
-    number: $ => /-?[0-9]+(\.[0-9]+)?/,
+    number: $ => /-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?/,
     date: $ => /[0-9]{4}-[0-9]{2}-[0-9]{2}/,
     quantity: $ => prec.dynamic(1, seq(
       field('value', $.number),
@@ -84,7 +91,12 @@ module.exports = grammar({
 
     list_literal: $ => seq(
       '[',
-      optional(seq($._inline_value, repeat(seq(',', $._inline_value)))),
+      repeat($._eol),
+      optional(seq(
+        $._inline_value,
+        repeat(seq(',', repeat($._eol), $._inline_value)),
+        repeat($._eol),
+      )),
       ']',
     ),
 
@@ -97,7 +109,7 @@ module.exports = grammar({
     inline_entries: $ => seq($.inline_entry, repeat(seq(',', $.inline_entry))),
 
     inline_entry: $ => seq(
-      field('key', $.name),
+      field('key', $._key_name),
       ':',
       field('value', $._inline_value),
     ),
@@ -116,6 +128,7 @@ module.exports = grammar({
       $.name,
       $.word,
       $.list_literal,
+      $.map_literal,
     ),
 
     // ---- headings and the document title -----------------------------------
@@ -135,6 +148,7 @@ module.exports = grammar({
     title: $ => repeat1(choice(
       $.inline_construct,
       $.interpolation,
+      $.escape,
       $.string,
       $.keyword,
       $.name,
@@ -176,7 +190,8 @@ module.exports = grammar({
       $._eol,
     ),
 
-    table_cell: $ => /[^|\n\r]+/,
+    // A cell ends at an unescaped bar; `\|` is a literal bar in the cell.
+    table_cell: $ => /(?:[^|\\\n\r]|\\.)+/,
 
     _list_marker: $ => token(/(\*|-|[0-9]+\.)[ \t]+/),
     list_item: $ => seq(
@@ -187,7 +202,7 @@ module.exports = grammar({
 
     // ---- statements --------------------------------------------------------
 
-    statement: $ => prec(1, seq(
+    statement: $ => prec.dynamic(1, seq(
       choice(
         seq('use', field('module', $.name), optional(seq('from', field('path', $.string)))),
         seq('include', field('path', $.string), optional(seq('as', field('alias', $.name)))),
@@ -261,6 +276,8 @@ module.exports = grammar({
     group_head: $ => prec(2, choice(
       $.template_head,
       $.view_head,
+      $.fn_head,
+      $.rule_head,
       $.for_head,
       $.repeat_head,
       $.if_head,
@@ -278,6 +295,19 @@ module.exports = grammar({
       field('return_type', $.name),
     ),
 
+    fn_head: $ => seq(
+      'fn',
+      field('name', $.name),
+      field('parameters', $.parameter_list),
+      '->',
+      field('return_type', $.name),
+    ),
+
+    rule_head: $ => seq(
+      'rule',
+      field('name', $.name),
+    ),
+
     parameter_list: $ => seq(
       '(',
       optional(seq($.parameter, repeat(seq(',', $.parameter)))),
@@ -286,8 +316,14 @@ module.exports = grammar({
 
     parameter: $ => seq(
       field('name', $.name),
-      ':',
-      field('type', $.name),
+      optional(seq(
+        ':',
+        field('type', $.name),
+      )),
+      optional(seq(
+        '=',
+        field('default', $.expression),
+      )),
     ),
 
     view_head: $ => seq('view', field('type', $.name)),
@@ -297,18 +333,18 @@ module.exports = grammar({
       field('variable', $.name),
       'in',
       field('iterable', $.expression),
-      optional(seq(
-        'limit',
-        ':',
-        field('limit', $.expression),
+      repeat(choice(
+        seq('where', field('condition', $.expression)),
+        seq('limit', ':', field('limit', $.expression)),
+        seq('offset', ':', field('offset', $.expression)),
+        'reversed',
       )),
     ),
 
     repeat_head: $ => seq(
       'repeat',
       field('count', $.expression),
-      'as',
-      field('variable', $.name),
+      optional(seq('as', field('variable', $.name))),
     ),
 
     if_head: $ => seq('if', field('condition', $.expression)),
@@ -335,6 +371,7 @@ module.exports = grammar({
     _inline_piece: $ => choice(
       $.inline_construct,
       $.interpolation,
+      $.escape,
       $.string,
       $.raw_string,
       $.date,
@@ -352,7 +389,8 @@ module.exports = grammar({
     keyword: $ => choice(
       'use', 'include', 'data', 'let', 'assert', 'for', 'repeat', 'if',
       'else', 'in', 'and', 'or', 'not', 'mod', 'then', 'match', 'where',
-      'limit', 'template', 'view', 'from', 'as', 'type',
+      'limit', 'offset', 'reversed', 'template', 'view', 'fn', 'rule',
+      'from', 'as', 'type',
     ),
 
     // `{ type: name, slot: value | content }`
@@ -426,12 +464,23 @@ module.exports = grammar({
     )),
 
     in_expression: $ => prec.left(seq(
-      $.additive_expression,
+      $._range_expression,
       optional(seq(
         optional('not'),
         'in',
-        field('right', $.additive_expression),
+        field('right', $._range_expression),
       )),
+    )),
+
+    _range_expression: $ => choice(
+      $.additive_expression,
+      $.range_expression,
+    ),
+
+    range_expression: $ => prec(1, seq(
+      $.additive_expression,
+      field('operator', choice('..', '..<')),
+      field('right', $.additive_expression),
     )),
 
     additive_expression: $ => prec.left(seq(
@@ -467,6 +516,8 @@ module.exports = grammar({
 
     _postfix_operator: $ => choice(
       seq('.', field('member', $.name)),
+      seq('?.', field('member', $.name)),
+      seq('.', '*'),
       seq('[', field('index', $.expression), ']'),
       seq('[', '?', field('predicate', $.expression), ']'),
       seq(field('predicate', '?')),
@@ -497,6 +548,7 @@ module.exports = grammar({
       $.map_literal,
       seq('(', $.expression, ')'),
       seq('{', $.expression, '}'),
+      $.inline_construct,
       $.lambda_expression,
       $.if_expression,
       $.match_expression,
@@ -521,7 +573,7 @@ module.exports = grammar({
       'match',
       field('subject', $.expression),
       '{',
-      repeat($.match_case),
+      repeat(choice($._eol, ',', $.match_case)),
       '}',
     ),
 
@@ -543,6 +595,14 @@ module.exports = grammar({
       $.number,
       $.name,
       $._wildcard,
+      $.type_pattern,
+    ),
+
+    // A type pattern: `node <: iso-standard.section`.
+    type_pattern: $ => seq(
+      field('binding', $.name),
+      '<:',
+      field('type', $.name),
     ),
 
     _wildcard: $ => '_',

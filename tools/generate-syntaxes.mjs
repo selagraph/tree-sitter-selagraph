@@ -63,7 +63,7 @@ const rules = [
     },
   },
   {
-    match: "^(\\s*)(use|include|data|let|assert|template|view|for|repeat|if|else)\\b",
+    match: "^(\\s*)(use|include|data|let|assert|template|view|fn|rule|for|repeat|if|else)\\b",
     captures: {
       2: "keyword.control.selagraph",
     },
@@ -115,7 +115,7 @@ const rules = [
     },
   },
   {
-    match: "\\b(use|include|data|let|assert|template|view|for|repeat|if|else|then|match|where|in|as|from|limit|not|and|or|mod)\\b",
+    match: "\\b(use|include|data|let|assert|template|view|fn|rule|for|repeat|if|else|then|match|where|in|as|from|limit|offset|reversed|not|and|or|mod)\\b",
     name: "keyword.control.selagraph",
   },
   {
@@ -131,7 +131,7 @@ const rules = [
     name: "constant.other.date.selagraph",
   },
   {
-    match: "(-?\\d+(?:\\.\\d+)?)(\\s*±\\s*-?\\d+(?:\\.\\d+)?)?(\\s*(?:%|°[A-Za-z]?|[A-Za-zµμ][A-Za-z0-9µμ/°%-]*))?",
+    match: "(-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)(\\s*±\\s*-?\\d+(?:\\.\\d+)?)?(\\s*(?:%|°[A-Za-z]?|[A-Za-zµμ][A-Za-z0-9µμ/°%-]*))?",
     name: "constant.numeric.selagraph",
     captures: {
       1: "constant.numeric.selagraph",
@@ -148,8 +148,12 @@ const rules = [
     name: "variable.other.reference.selagraph",
   },
   {
-    match: "\\|>|==|!=|<=|>=|~=|<:|\\?\\?|->",
+    match: "\\|>|==|!=|<=|>=|~=|<:|\\?\\?|->|\\.\\.<|\\.\\.|\\?\\.",
     name: "keyword.operator.selagraph",
+  },
+  {
+    match: "\\\\.",
+    name: "constant.character.escape.selagraph",
   },
   {
     match: "[+*/^=<>?]",

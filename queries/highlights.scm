@@ -50,9 +50,17 @@
 (template_head "->" @operator)
 (template_head name: (name) @function)
 (view_head "view" @keyword)
+(fn_head "fn" @keyword)
+(fn_head "->" @operator)
+(fn_head name: (name) @function)
+(rule_head "rule" @keyword)
+(rule_head name: (name) @function)
 (for_head "for" @keyword)
 (for_head "in" @keyword)
+(for_head "where" @keyword)
 (for_head "limit" @keyword)
+(for_head "offset" @keyword)
+(for_head "reversed" @keyword)
 (repeat_head "repeat" @keyword)
 (repeat_head "as" @keyword)
 (if_head "if" @keyword)
@@ -82,8 +90,11 @@
 (match_expression "match" @keyword)
 (match_case "else" @keyword)
 (lambda_expression "->" @operator)
+(type_pattern binding: (name) @variable)
+(type_pattern type: (name) @type)
+(escape) @string.escape
 
-["|>" "??" "==" "!=" "<=" ">=" "<:" "~=" "and" "or" "not" "mod" "in" "where" "?"] @operator
+["|>" "??" "==" "!=" "<=" ">=" "<:" "~=" ".." "..<" "?." "and" "or" "not" "mod" "in" "where" "?"] @operator
 ["+" "-" "*" "/" "^"] @operator
 
 ; Code fences, tables and lists

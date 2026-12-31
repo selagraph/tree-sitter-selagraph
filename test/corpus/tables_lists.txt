@@ -32,3 +32,25 @@ Tables, lists and anchors
     (table_cell)
     (table_cell)
     (table_cell)))
+
+==================
+Escaped bars in table cells
+==================
+
+| Defect | in husked rice |
+| Extraneous \| organic | 1,0 |
+| a \\| b | c |
+
+---
+
+(source_file
+  (table_row
+    (table_cell)
+    (table_cell))
+  (table_row
+    (table_cell)
+    (table_cell))
+  (table_row
+    (table_cell)
+    (table_cell)
+    (table_cell)))
