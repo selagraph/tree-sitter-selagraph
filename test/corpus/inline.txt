@@ -93,3 +93,39 @@ A literal brace is written \{ and \}.
     (keyword)
     (escape)
     (punctuation)))
+
+==================
+Template calls with block parameters
+==================
+
+{ callout("warning") { Do not exceed the stated dose. } }
+{ term-entry(#paddy) { extra content } }
+{ count({ entries(#concepts) }) }
+
+---
+
+(source_file
+  (paragraph
+    (interpolation
+      (name)
+      (string)
+      (block_argument
+        (name)
+        (keyword)
+        (name)
+        (name)
+        (name)
+        (name))))
+  (paragraph
+    (interpolation
+      (name)
+      (reference)
+      (block_argument
+        (name)
+        (name))))
+  (paragraph
+    (interpolation
+      (name)
+      (block_argument
+        (name)
+        (reference)))))
