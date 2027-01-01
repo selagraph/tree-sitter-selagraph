@@ -16,5 +16,9 @@ type Language = {
   nodeTypeInfo?: NodeInfo[];
 };
 
-declare const language: Language;
+type SelagraphNodeBinding = Language & {
+  selagraphModel: Language & { nodeTypeInfo?: NodeInfo[] };
+};
+
+declare const language: SelagraphNodeBinding;
 export = language;

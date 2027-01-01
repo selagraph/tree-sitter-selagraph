@@ -6,11 +6,13 @@
         "<!(node -p \"require('node-addon-api').targets\"):node_addon_api_except"
       ],
       "include_dirs": [
-        "src"
+        "src",
+        "selagraph-model/src"
       ],
       "sources": [
         "bindings/node/binding.cc",
-        "src/parser.c"
+        "src/parser.c",
+        "selagraph-model/src/parser.c"
       ],
       "conditions": [
         [

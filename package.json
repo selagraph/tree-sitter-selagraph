@@ -1,13 +1,16 @@
 {
   "name": "tree-sitter-selagraph",
   "version": "0.1.0",
-  "description": "Tree-sitter grammar for Selagraph syntax v2",
+  "description": "Tree-sitter grammars for Selagraph syntax v2 (.sel) and the Selagraph model language (.selm, .lml)",
   "repository": "https://github.com/selagraph/tree-sitter-selagraph",
   "license": "MIT",
   "main": "bindings/node",
   "keywords": [
     "tree-sitter",
     "selagraph",
+    "selagraph-model",
+    "selm",
+    "lml",
     "parser"
   ],
   "files": [
@@ -16,16 +19,20 @@
     "queries/",
     "syntaxes/",
     "src/",
+    "selagraph-model/grammar.js",
+    "selagraph-model/src/",
+    "selagraph-model/queries/",
     "bindings/",
     "binding.gyp",
     "linguist/"
   ],
   "scripts": {
-    "build": "tree-sitter generate",
-    "test": "tree-sitter test",
+    "build": "tree-sitter generate && (cd selagraph-model && tree-sitter generate)",
+    "test": "tree-sitter test && (cd selagraph-model && tree-sitter test)",
     "parse": "tree-sitter parse",
     "highlight": "tree-sitter highlight",
-    "syntaxes": "node tools/generate-syntaxes.mjs"
+    "syntaxes": "node tools/generate-syntaxes.mjs",
+    "verify:package": "node tools/verify-package.mjs"
   },
   "dependencies": {
     "node-addon-api": "^8.0.0",
@@ -43,5 +50,9 @@
     }
   },
   "gypfile": true,
-  "types": "bindings/node/index.d.ts"
+  "types": "bindings/node/index.d.ts",
+  "bugs": {
+    "url": "https://github.com/selagraph/tree-sitter-selagraph/issues"
+  },
+  "homepage": "https://www.selagraph.org"
 }

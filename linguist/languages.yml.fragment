@@ -1,11 +1,27 @@
-# Entry for lib/linguist/languages.yml (alphabetical position).
-# linguist assigns language_id when the entry is merged.
+# Entries for lib/linguist/languages.yml (alphabetical position).
+# Linguist assigns language_id when an entry is merged.
+#
+# `.lml` (LutaML model schemas) is shared with the LutaML ecosystem and is
+# not claimed here: a LutaML entry belongs to the lutaml organization.
 Selagraph:
   type: programming
   color: "#2e7d6b"
   extensions:
     - ".sel"
   tm_scope: source.selagraph
+  ace_mode: text
+  codemirror_mode: null
+  interpreters: []
+  group: null
+  wrap: false
+  language_id: null
+
+Selagraph Model:
+  type: programming
+  color: "#6f8fb0"
+  extensions:
+    - ".selm"
+  tm_scope: source.selagraph.model
   ace_mode: text
   codemirror_mode: null
   interpreters: []

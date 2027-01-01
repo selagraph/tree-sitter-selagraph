@@ -15,12 +15,27 @@
       "highlights": "queries/highlights.scm",
       "injections": "queries/injections.scm",
       "locals": "queries/locals.scm"
+    },
+    {
+      "name": "selagraph_model",
+      "camelcase": "SelagraphModel",
+      "title": "Selagraph Model",
+      "scope": "source.selagraph.model",
+      "path": "selagraph-model",
+      "file-types": [
+        "selm",
+        "lml"
+      ],
+      "injection-regex": "^(selm|selagraph_model|lml)$",
+      "class-name": "TreeSitterSelagraphModel",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
     }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
-    "description": "Tree-sitter grammar for Selagraph syntax v2",
+    "description": "Tree-sitter grammars for Selagraph syntax v2 and the Selagraph model language (.selm, .lml)",
     "authors": [
       {
         "name": "Selagraph maintainers",

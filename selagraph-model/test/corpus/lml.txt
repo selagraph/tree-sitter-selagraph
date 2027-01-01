@@ -1,0 +1,88 @@
+==================
+LML class block with definition and attributes
+==================
+
+lml "1.0"
+
+class BibliographicItem {
+  definition {
+    Description of a bibliographic resource.
+  }
+  +type: BibItemType[0..1] {
+    definition {
+      The type of the bibliographic item.
+    }
+  }
+  +title: TypedTitleString[1..*] {
+    definition {
+      The title(s) of the bibliographic item.
+    }
+  }
+  +formattedref: <<Basicdoc>>BasicElement[0..*] {
+    definition {
+      A pre-formatted version.
+    }
+  }
+  +docidentifier: DocumentIdentifier[0..*] {
+    definition {
+      The identifier(s) of the bibliographic item.
+    }
+  }
+}
+
+---
+
+(source_file
+  (lml_prologue
+    (string))
+  (class_declaration
+    (identifier)
+    (block
+      (definition
+        (definition_block
+          (definition_content)))
+      (declaration
+        (visibility)
+        (identifier)
+        (expression
+          (type_ref
+            (identifier)
+            (cardinality)))
+        (attribute_body
+          (definition
+            (definition_block
+              (definition_content)))))
+      (declaration
+        (visibility)
+        (identifier)
+        (expression
+          (type_ref
+            (identifier)
+            (cardinality)))
+        (attribute_body
+          (definition
+            (definition_block
+              (definition_content)))))
+      (declaration
+        (visibility)
+        (identifier)
+        (expression
+          (type_ref
+            (stereotype)
+            (identifier)
+            (cardinality)))
+        (attribute_body
+          (definition
+            (definition_block
+              (definition_content)))))
+      (declaration
+        (visibility)
+        (identifier)
+        (expression
+          (type_ref
+            (identifier)
+            (cardinality)))
+        (attribute_body
+          (definition
+            (definition_block
+              (definition_content))))))))

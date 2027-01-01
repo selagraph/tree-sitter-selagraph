@@ -1,0 +1,37 @@
+/// A small rice model written in the Selagraph model language (.selm).
+lml "1.0"
+
+namespace rice prefix rice iri "https://example.org/ns/rice#"
+
+models rice {
+  class Sample {
+    attribute mass, String { cardinality 1 }
+    attribute moisture, String
+    attribute variety, Variety
+  }
+
+  class Limit < Sample {
+    attribute statement, String { cardinality 1 }
+  }
+
+  enum Variety {
+    value indica
+    value japonica
+  }
+
+  mapping key_value {
+    map sampleTitle to: statement
+  }
+}
+
+profile rice {
+  region rice.limit.title {
+    title: {
+      en: "Limit"
+      fr: "Limite"
+    }
+  }
+
+  projection html { target: "html" }
+  shorthand strong: "**"
+}

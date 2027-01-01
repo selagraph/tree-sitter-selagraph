@@ -1,0 +1,48 @@
+==================
+Annotations, documentation comments and doc comments
+==================
+
+/// A limited class.
+@since: "1.0"
+class Limit {
+  statement: string
+}
+
+@deprecated: "1.1", replacement: rice.limit
+class LegacyLimit {
+  statement: string
+}
+
+---
+
+(source_file
+  (doc_comment)
+  (annotation
+    (annotation_name)
+    (expression
+      (string)))
+  (class_declaration
+    (identifier)
+    (block
+      (declaration
+        (identifier)
+        (expression
+          (type_ref
+            (identifier))))))
+  (annotation
+    (annotation_name)
+    (expression
+      (string))
+    (annotation_entry
+      (identifier)
+      (expression
+        (type_ref
+          (identifier)))))
+  (class_declaration
+    (identifier)
+    (block
+      (declaration
+        (identifier)
+        (expression
+          (type_ref
+            (identifier)))))))

@@ -1,0 +1,47 @@
+==================
+Model prologue, namespace and model
+==================
+
+lml "1.0"
+
+namespace rice prefix rice iri "https://example.org/ns/rice#"
+
+model rice
+
+class Sample {
+  id: string
+  mass: quantity
+  moisture: quantity
+}
+
+---
+
+(source_file
+  (lml_prologue
+    (string))
+  (namespace_declaration
+    (identifier)
+    (namespace_property
+      (identifier))
+    (namespace_property
+      (string)))
+  (models_declaration
+    (identifier))
+  (class_declaration
+    (identifier)
+    (block
+      (declaration
+        (identifier)
+        (expression
+          (type_ref
+            (identifier))))
+      (declaration
+        (identifier)
+        (expression
+          (type_ref
+            (identifier))))
+      (declaration
+        (identifier)
+        (expression
+          (type_ref
+            (identifier)))))))

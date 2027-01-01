@@ -1,0 +1,142 @@
+# Release tree-sitter-selagraph to npm and crates.io on a version tag.
+#
+# The version number is the owner's decision: pushing a `vX.Y.Z` tag (or
+# dispatching this workflow with the tag) is the release action. The workflow
+# never bumps a version or creates a tag.
+#
+# Authentication configured by the owner:
+#   * crates.io - trusted publishing (OIDC), registered for this repository
+#     and workflow at https://crates.io/crates/tree-sitter-selagraph/settings,
+#     or the CARGO_REGISTRY_TOKEN secret;
+#   * npm - trusted publishing (OIDC), registered for this repository and
+#     workflow at https://www.npmjs.com/package/tree-sitter-selagraph/access,
+#     or the NPM_TOKEN secret.
+# Without credentials the publish job stops with an error before uploading.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (for example v0.1.0)
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify tag, grammars and package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the tag matches the declared versions
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="$(node tools/check-release-tag.mjs "$RELEASE_TAG")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing version $version from tag $RELEASE_TAG"
+      - run: npm ci
+      - name: Generate both grammars and check generated sources
+        run: |
+          npx tree-sitter generate
+          (cd selagraph-model && npx tree-sitter generate)
+          git diff --exit-code -- \
+            src/grammar.json src/parser.c src/node-types.json \
+            selagraph-model/src/grammar.json selagraph-model/src/parser.c selagraph-model/src/node-types.json
+      - name: Run corpus tests
+        run: |
+          npx tree-sitter test
+          (cd selagraph-model && npx tree-sitter test)
+      - name: Validate highlight, injection and local queries
+        run: |
+          npx tree-sitter query -q queries/highlights.scm linguist/samples/sample.sel
+          npx tree-sitter query -q queries/injections.scm linguist/samples/sample.sel
+          npx tree-sitter query -q queries/locals.scm linguist/samples/sample.sel
+          (cd selagraph-model && npx tree-sitter query -q queries/highlights.scm ../linguist/samples/sample.selm)
+          (cd selagraph-model && npx tree-sitter query -q queries/locals.scm ../linguist/samples/sample.selm)
+      - name: Validate the syntax generators
+        run: |
+          node tools/generate-syntaxes.mjs
+          git diff --exit-code syntaxes/
+      - name: Node binding
+        run: |
+          npx node-gyp rebuild
+          node bindings/node/binding_test.js
+      - name: Verify npm package contents
+        run: node tools/verify-package.mjs npm
+
+  rust:
+    name: Rust binding and crate package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cargo test
+      - name: Verify crates.io package contents
+        run: node tools/verify-package.mjs cargo
+
+  publish:
+    name: Publish to crates.io and npm
+    needs: [verify, rust]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - name: Exchange OIDC token for crates.io token
+        id: crates-auth
+        continue-on-error: true
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates-auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
+            echo "::error::No crates.io credentials: configure trusted publishing for this repository and workflow, or set the CARGO_REGISTRY_TOKEN secret." >&2
+            exit 1
+          fi
+          cargo publish
+      - name: Publish to npm (trusted publishing)
+        if: env.NPM_TOKEN == ''
+        run: npm publish --access public --provenance
+      - name: Publish to npm (NPM_TOKEN secret)
+        if: env.NPM_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
+        run: npm publish --access public --provenance

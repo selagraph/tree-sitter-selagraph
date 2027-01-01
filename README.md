@@ -1,50 +1,32 @@
 # tree-sitter-selagraph
 
-Tree-sitter grammar for [Selagraph](https://www.selagraph.org) syntax v2
-(Selagraph Core I, edition 5). It parses `.sel` documents — headings and
-title delegation, declarations and their value forms, typed blocks, component
-groups, inline constructs and interpolations, the expression language, code
-fences, tables, lists, anchors and `use` / `include` / `data` / `let` /
-`assert` statements — and ships highlight, injection and local queries plus
-TextMate and Sublime grammars generated from the same highlighting rules.
+[![CI](https://github.com/selagraph/tree-sitter-selagraph/actions/workflows/ci.yml/badge.svg)](https://github.com/selagraph/tree-sitter-selagraph/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/tree-sitter-selagraph?logo=npm)](https://www.npmjs.com/package/tree-sitter-selagraph)
+[![crates.io](https://img.shields.io/crates/v/tree-sitter-selagraph?logo=rust)](https://crates.io/crates/tree-sitter-selagraph)
+
+Tree-sitter grammars for [Selagraph](https://www.selagraph.org):
+
+- **`selagraph`** (repository root, `.sel`) — Selagraph syntax v2
+  (Selagraph Core I, edition 5): headings and title delegation, declarations
+  and their value forms, typed blocks, component groups, inline constructs and
+  interpolations, the expression language, code fences, tables, lists, anchors
+  and `use` / `include` / `data` / `let` / `assert` statements.
+- **`selagraph_model`** (`selagraph-model/`, `.selm` and `.lml`) — the
+  Selagraph model language: LutaML LML model files plus the document profile
+  (`lml "1.0"`, `namespace`, `models`, `class`, `enum`, `mapping`,
+  `attribute`, `profile`, `region`, `projection`, `surface`, `fn`, `template`,
+  `view`, `shorthand`, `config`, `meta`, `///` documentation comments and
+  `@since` / `@deprecated` annotations).
+
+Both grammars ship highlight, injection and local queries and are covered by
+corpus tests (32 cases for `.sel`, 6 for `.selm` / `.lml`).
 
 ## Use
 
-### tree-sitter CLI
+### npm
 
 ```sh
-npm install --no-save tree-sitter-cli
-npx tree-sitter parse path/to/document.sel
-npx tree-sitter test
-npx tree-sitter highlight path/to/document.sel
-```
-
-### Rust
-
-```toml
-[dependencies]
-tree-sitter = "0.25"
-tree-sitter-selagraph = { git = "https://github.com/selagraph/tree-sitter-selagraph" }
-```
-
-```rust
-let mut parser = tree_sitter::Parser::new();
-parser
-    .set_language(&tree_sitter_selagraph::LANGUAGE.into())
-    .expect("Selagraph grammar");
-let tree = parser.parse("~~ Scope\ntype: demo.section\n").unwrap();
-```
-
-The crate also exports `HIGHLIGHTS_QUERY`, `INJECTIONS_QUERY`,
-`LOCALS_QUERY` and `NODE_TYPES`.
-
-### Node
-
-```sh
-npm install
-npx tree-sitter generate
-npx node-gyp rebuild
-node bindings/node/binding_test.js
+npm install tree-sitter tree-sitter-selagraph
 ```
 
 ```js
@@ -52,24 +34,106 @@ const Parser = require("tree-sitter");
 const Selagraph = require("tree-sitter-selagraph");
 
 const parser = new Parser();
+
 parser.setLanguage(Selagraph);
-const tree = parser.parse("~~ Scope\ntype: demo.section\n");
+const document = parser.parse("~~ Scope\ntype: demo.section\n");
+
+parser.setLanguage(Selagraph.selagraphModel);
+const model = parser.parse('lml "1.0"\n\nclass Sample {\n  id: string\n}\n');
 ```
+
+The package exports the Selagraph syntax v2 language as the default export
+(`require("tree-sitter-selagraph")`), with the model language on
+`Selagraph.selagraphModel`. `Selagraph.nodeTypeInfo` and
+`Selagraph.selagraphModel.nodeTypeInfo` carry the node types. Installing the
+package builds the bindings with `node-gyp` (a C compiler is required) or
+uses a prebuild from `node-gyp-build`.
+
+### Rust
+
+```toml
+[dependencies]
+tree-sitter = "0.25"
+tree-sitter-selagraph = "0.1"
+```
+
+```rust
+let mut parser = tree_sitter::Parser::new();
+
+parser
+    .set_language(&tree_sitter_selagraph::LANGUAGE.into())
+    .expect("Selagraph grammar");
+let tree = parser.parse("~~ Scope\ntype: demo.section\n", None).unwrap();
+
+parser
+    .set_language(&tree_sitter_selagraph::MODEL_LANGUAGE.into())
+    .expect("Selagraph model grammar");
+let model = parser
+    .parse("lml \"1.0\"\n\nclass Sample {\n  id: string\n}\n", None)
+    .unwrap();
+```
+
+The crate exports `LANGUAGE`, `MODEL_LANGUAGE`, `HIGHLIGHTS_QUERY`,
+`INJECTIONS_QUERY`, `LOCALS_QUERY`, `NODE_TYPES`, `MODEL_HIGHLIGHTS_QUERY`,
+`MODEL_LOCALS_QUERY` and `MODEL_NODE_TYPES`.
+
+### tree-sitter CLI
+
+```sh
+npm install --no-save tree-sitter-cli
+npx tree-sitter parse path/to/document.sel
+npx tree-sitter highlight path/to/document.sel
+(cd selagraph-model && npx tree-sitter parse path/to/model.selm)
+```
+
+From a checkout run `npm run build` (regenerates both grammars) and
+`npm test` (runs both corpus suites).
+
+### Model language (`.selm`, `.lml`)
+
+The model grammar lives in `selagraph-model/`:
+
+| Property | Value |
+|---|---|
+| Grammar name | `selagraph_model` |
+| tree-sitter scope | `source.selagraph.model` |
+| File types | `selm`, `lml` |
+| Queries | `selagraph-model/queries/highlights.scm`, `locals.scm` |
+| Corpus tests | `selagraph-model/test/corpus/` |
+| Node export | `require("tree-sitter-selagraph").selagraphModel` |
+| Rust export | `tree_sitter_selagraph::MODEL_LANGUAGE` |
+
+`tree-sitter.json` registers both grammars: `selagraph` at the repository root
+(`file-types: ["sel"]`) and `selagraph_model` at `selagraph-model/`
+(`file-types: ["selm", "lml"]`). The VS Code extension's language ids are
+`selagraph` and `selagraph-model` with the same scopes
+(`source.selagraph`, `source.selagraph.model`).
 
 ### Neovim, Helix, Zed and other tree-sitter editors
 
-Point the editor's parser directory at this repository (or a built
-`selagraph.so`) and load `queries/highlights.scm`, `queries/injections.scm`
-and `queries/locals.scm`. The parser name is `selagraph` and the scope is
-`source.selagraph`.
+The parser names are `selagraph` (at the repository root) and
+`selagraph_model` (subdirectory `selagraph-model`). Load
+`queries/highlights.scm`, `queries/injections.scm`, `queries/locals.scm` for
+Selagraph documents and `selagraph-model/queries/highlights.scm`,
+`selagraph-model/queries/locals.scm` for model files. Submission dossiers
+with exact configuration snippets are in `editors/`:
+
+- `editors/nvim-treesitter.md`
+- `editors/helix.md`
+- `editors/zed.md`
+
+They are prepared material for owner-approved submissions, not upstream
+filings.
 
 ### VS Code
 
 The [`selagraph/vscode-selagraph`](https://github.com/selagraph/vscode-selagraph)
-extension bundles the TextMate grammar from this repository
-(`syntaxes/selagraph.tmLanguage.json`) and connects to the `selagraph lsp`
-language server for diagnostics, formatting, hover, definition, completion,
-symbols, rename and code actions.
+extension bundles the TextMate grammar for `.sel`
+(`syntaxes/selagraph.tmLanguage.json`, generated from this repository's rule
+table) and for `.selm` / `.lml`
+(`syntaxes/selagraph-model.tmLanguage.json`), and connects to the
+`selagraph lsp` language server for diagnostics, formatting, hover,
+definition, completion, symbols, rename and code actions.
 
 ### TextMate and Sublime
 
@@ -83,9 +147,12 @@ npm run syntaxes
 
 ### GitHub Linguist
 
-`linguist/` contains the GitHub Linguist submission dossier (a
-`languages.yml` fragment, a sample and the notes for the submission). It is
-a dossier to submit to GitHub Linguist, not an upstream filing.
+`linguist/` contains the GitHub Linguist submission dossier for Selagraph
+(`.sel`) and the Selagraph model language (`.selm`): the `languages.yml`
+fragment, samples and the submission notes. It is a dossier for the
+maintainers to submit to `github-linguist/linguist`, not an upstream filing.
+`.lml` belongs to the LutaML model schema ecosystem and is not claimed by
+these entries.
 
 ## Grammar layout
 
@@ -96,21 +163,65 @@ its line; a component group is `name {` … `}`; a one-line group
 layer parses inline constructs (`{ type: … | … }`), interpolations (`{ expr }`)
 and prose within a line.
 
-`grammar.js` is the source; `src/parser.c`, `src/grammar.json`,
-`src/node-types.json` and `src/tree_sitter/parser.h` are generated by
-`tree-sitter generate` and committed as tree-sitter convention requires.
+The model grammar (`selagraph-model/grammar.js`) is keyword- and
+block-oriented: declarations end at the end of their value, `///` comments and
+`@since` / `@deprecated` annotations are first-class nodes, `definition { … }`
+keeps free definition text, and `profile` / `region` / `fn` / `mapping` /
+`enum` / `class` bodies share one brace-block item grammar.
+
+`grammar.js` and `selagraph-model/grammar.js` are the sources;
+`src/parser.c`, `src/grammar.json`, `src/node-types.json`,
+`src/tree_sitter/parser.h` and the `selagraph-model/src/` equivalents are
+generated by `tree-sitter generate` and committed as tree-sitter convention
+requires. Do not edit generated files by hand.
 
 ## Development
 
 ```sh
 npm install
-npm run build      # tree-sitter generate
-npm test           # tree-sitter test
+npm run build      # tree-sitter generate for both grammars
+npm test           # tree-sitter test for both grammars
 npm run syntaxes   # regenerate TextMate and Sublime grammars
+npm run verify:package  # check npm and crates.io package contents
+cargo test         # Rust binding tests for both grammars
 ```
 
-CI runs `tree-sitter generate` (checking that `src/` is in sync),
-`tree-sitter test`, the Rust binding tests and the syntax generator check.
+CI runs `tree-sitter generate` for both grammars (checking that `src/` and
+`selagraph-model/src/` are in sync), both corpus suites, query validation, the
+syntax generator check, the Node binding test, `cargo test` and the package
+content check.
+
+## Releasing
+
+The version is the owner's decision. The version lives in `package.json`,
+`Cargo.toml` and `tree-sitter.json` (`metadata.version`) and must agree; no
+automation bumps it or creates a tag.
+
+A release is a tag push `v<major>.<minor>.<patch>` (or a manual run of the
+release workflow with the tag). `.github/workflows/release.yml`:
+
+1. checks the tag matches all three declared versions
+   (`node tools/check-release-tag.mjs vX.Y.Z`);
+2. regenerates both grammars and fails if the committed generated sources are
+   stale, runs both corpus suites, validates all queries, regenerates the
+   syntaxes, builds the Node binding, runs `cargo test` and verifies the npm
+   and crates.io package contents (`tools/verify-package.mjs`);
+3. publishes `tree-sitter-selagraph` to crates.io and npm.
+
+Publishing authentication is configured by the owner:
+
+- **crates.io** — trusted publishing (OIDC) registered for this repository and
+  workflow at <https://crates.io/crates/tree-sitter-selagraph/settings>, or
+  the `CARGO_REGISTRY_TOKEN` secret. The workflow exchanges the GitHub OIDC
+  token through `rust-lang/crates-io-auth-action`.
+- **npm** — trusted publishing (OIDC) registered for this repository and
+  workflow at <https://www.npmjs.com/package/tree-sitter-selagraph/access>
+  (the publish job runs Node 24 because trusted publishing needs npm 11.21+),
+  or the `NPM_TOKEN` secret.
+
+Without credentials the publish job stops with an error before uploading.
+Tags are created only by the owner; the workflow never pushes tags and never
+merges.
 
 ## License
 

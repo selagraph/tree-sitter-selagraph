@@ -14,19 +14,45 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx tree-sitter generate
-      - run: git diff --exit-code src/grammar.json src/parser.c src/node-types.json
-      - run: npx tree-sitter test
-      - run: node tools/generate-syntaxes.mjs
-      - run: git diff --exit-code syntaxes/
+      - name: Generate both grammars
+        run: |
+          npx tree-sitter generate
+          (cd selagraph-model && npx tree-sitter generate)
+      - name: Check generated sources are in sync
+        run: |
+          git diff --exit-code -- \
+            src/grammar.json src/parser.c src/node-types.json \
+            selagraph-model/src/grammar.json selagraph-model/src/parser.c selagraph-model/src/node-types.json
+      - name: Run corpus tests
+        run: |
+          npx tree-sitter test
+          (cd selagraph-model && npx tree-sitter test)
+      - name: Validate highlight, injection and local queries
+        run: |
+          npx tree-sitter query -q queries/highlights.scm linguist/samples/sample.sel
+          npx tree-sitter query -q queries/injections.scm linguist/samples/sample.sel
+          npx tree-sitter query -q queries/locals.scm linguist/samples/sample.sel
+          (cd selagraph-model && npx tree-sitter query -q queries/highlights.scm ../linguist/samples/sample.selm)
+          (cd selagraph-model && npx tree-sitter query -q queries/locals.scm ../linguist/samples/sample.selm)
+      - name: Validate the syntax generators
+        run: |
+          node tools/generate-syntaxes.mjs
+          git diff --exit-code syntaxes/
       - name: Node binding
         run: |
           npx node-gyp rebuild
           node bindings/node/binding_test.js
+      - name: Verify npm package contents
+        run: node tools/verify-package.mjs npm
 
   rust:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: cargo test
+      - name: Verify crates.io package contents
+        run: node tools/verify-package.mjs cargo
