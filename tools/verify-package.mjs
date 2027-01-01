@@ -107,6 +107,17 @@ if (checkNpm) {
       failures.push(`npm package is missing ${path}`);
     }
   }
+  for (const path of npmFiles) {
+    if (
+      path.startsWith("node_modules/") ||
+      path.startsWith("build/") ||
+      path.startsWith("target/") ||
+      path.startsWith(".claude/") ||
+      path === "Cargo.lock"
+    ) {
+      failures.push(`npm package must not include ${path}`);
+    }
+  }
   counts.push(`${npmFiles.size} npm files`);
 }
 if (checkCargo) {
@@ -114,6 +125,16 @@ if (checkCargo) {
   for (const path of requiredCargo) {
     if (!cargoFiles.has(path)) {
       failures.push(`crates.io package is missing ${path}`);
+    }
+  }
+  for (const path of cargoFiles) {
+    if (
+      path.startsWith("node_modules/") ||
+      path.startsWith("build/") ||
+      path.startsWith("target/") ||
+      path.startsWith(".claude/")
+    ) {
+      failures.push(`crates.io package must not include ${path}`);
     }
   }
   counts.push(`${cargoFiles.size} cargo files`);

@@ -47,7 +47,10 @@ The package exports the Selagraph syntax v2 language as the default export
 `Selagraph.selagraphModel`. `Selagraph.nodeTypeInfo` and
 `Selagraph.selagraphModel.nodeTypeInfo` carry the node types. Installing the
 package builds the bindings with `node-gyp` (a C compiler is required) or
-uses a prebuild from `node-gyp-build`.
+uses a prebuild from `node-gyp-build`. The Node binding carries the
+tree-sitter 0.25 language type tag, so both language objects work directly
+with `tree-sitter` 0.25's `Parser.setLanguage`; `bindings/node/binding_test.js`
+parses both grammars with `tree-sitter` to check it.
 
 ### Rust
 
@@ -183,13 +186,17 @@ npm run build      # tree-sitter generate for both grammars
 npm test           # tree-sitter test for both grammars
 npm run syntaxes   # regenerate TextMate and Sublime grammars
 npm run verify:package  # check npm and crates.io package contents
+npm run verify:install  # install the packed tarball in an empty project and parse
 cargo test         # Rust binding tests for both grammars
+cargo package --allow-dirty  # verify the crate package builds
 ```
 
-CI runs `tree-sitter generate` for both grammars (checking that `src/` and
+CI runs the version agreement check (`tools/check-release-tag.mjs`),
+`tree-sitter generate` for both grammars (checking that `src/` and
 `selagraph-model/src/` are in sync), both corpus suites, query validation, the
-syntax generator check, the Node binding test, `cargo test` and the package
-content check.
+syntax generator check, the Node binding parse test, the npm package content
+and clean-install checks, `cargo test`, the crate package build and the
+crates.io package content check.
 
 ## Releasing
 
@@ -204,9 +211,11 @@ release workflow with the tag). `.github/workflows/release.yml`:
    (`node tools/check-release-tag.mjs vX.Y.Z`);
 2. regenerates both grammars and fails if the committed generated sources are
    stale, runs both corpus suites, validates all queries, regenerates the
-   syntaxes, builds the Node binding, runs `cargo test` and verifies the npm
-   and crates.io package contents (`tools/verify-package.mjs`);
-3. publishes `tree-sitter-selagraph` to crates.io and npm.
+   syntaxes, builds the Node binding and runs its parse test, verifies the npm
+   package contents and a clean install from the packed tarball;
+3. runs `cargo test`, verifies the crate package builds (`cargo package`) and
+   checks the crates.io package contents;
+4. publishes `tree-sitter-selagraph` to crates.io and npm.
 
 Publishing authentication is configured by the owner:
 
@@ -219,9 +228,81 @@ Publishing authentication is configured by the owner:
   (the publish job runs Node 24 because trusted publishing needs npm 11.21+),
   or the `NPM_TOKEN` secret.
 
-Without credentials the publish job stops with an error before uploading.
-Tags are created only by the owner; the workflow never pushes tags and never
-merges.
+Without credentials the publish job stops with an error before uploading to
+the registry whose credentials are missing: configure both registries before
+tagging so a partial publication cannot occur. Tags are created only by the
+owner; the workflow never pushes tags and never merges.
+
+### Release status and owner checklist
+
+Neither package has been published yet: the first registry publication is
+`v0.1.0`, and it is owner-gated (no repository automation creates the tag or
+publishes). The workflow is ready; the owner completes these steps:
+
+1. **Configure trusted publishing or tokens** (one-time, on the registry
+   sites):
+   - crates.io — add a trusted publisher for repository
+     `selagraph/tree-sitter-selagraph`, workflow `release.yml`, at
+     <https://crates.io/crates/tree-sitter-selagraph/settings>. The crate is
+     not published yet: for the very first publish either register the
+     pending trusted publisher offered for a new crate, or set the
+     `CARGO_REGISTRY_TOKEN` repository secret to a crates.io API token and
+     switch to trusted publishing after the crate exists (then remove the
+     secret). The workflow exchanges the GitHub OIDC token through
+     `rust-lang/crates-io-auth-action` and falls back to
+     `CARGO_REGISTRY_TOKEN`;
+   - npm — add a trusted publisher for repository
+     `selagraph/tree-sitter-selagraph`, workflow `release.yml`, at
+     <https://www.npmjs.com/package/tree-sitter-selagraph/access> (or use a
+     pending trusted publisher for the unpublished package), or add the
+     `NPM_TOKEN` repository secret for the first publish. Trusted publishing
+     needs npm 11.21+ (the publish job uses Node 24) and `id-token: write`.
+2. **Check the three manifests agree** (`package.json`, `Cargo.toml`,
+   `tree-sitter.json` are all `0.1.0`):
+
+   ```sh
+   node tools/check-release-tag.mjs v0.1.0
+   ```
+
+   If the owner chooses another version, change all three through a reviewed
+   PR first (no automation bumps versions).
+3. **Run the local preflight** (the same gates as CI/release):
+
+   ```sh
+   npm ci
+   npx tree-sitter generate
+   (cd selagraph-model && npx tree-sitter generate)
+   git diff --exit-code -- src/grammar.json src/parser.c src/node-types.json \
+     selagraph-model/src/grammar.json selagraph-model/src/parser.c selagraph-model/src/node-types.json
+   npm test
+   npm run syntaxes && git diff --exit-code -- syntaxes/
+   npx node-gyp rebuild && node bindings/node/binding_test.js
+   npm run verify:package
+   npm run verify:install
+   cargo test
+   cargo package --allow-dirty
+   ```
+4. **Push the tag** `v0.1.0` (owner) or run the **release** workflow
+   manually with the tag as input. The workflow never creates the tag.
+5. **Verify the publication** from the registries:
+   - `npm view tree-sitter-selagraph@0.1.0 version` and a clean install in an
+     empty project (`npm install tree-sitter tree-sitter-selagraph`, then
+     `require("tree-sitter-selagraph")` and parse both grammars);
+   - `cargo info tree-sitter-selagraph@0.1.0` (or the crates.io page) and a
+     fresh crate depending on `tree-sitter-selagraph = "0.1.0"` that parses
+     both languages.
+6. **Update README/site links** once the registries serve the packages (the
+   badges and install snippets in this README already point at the registry
+   names; the site/docs pages are owner-gated in the docs/site repository).
+
+### Editor and registry submissions
+
+The dossiers under `editors/` and `linguist/` are prepared material for
+third-party repositories (GitHub Linguist, nvim-treesitter, Helix, Zed). They
+are **not filed** and are owner-gated: the owner reviews, approves and submits
+each from the Selagraph maintainers' account after `v0.1.0` is tagged and the
+commit SHA is resolved. No issue, PR or comment is opened from this repository.
+See `editors/README.md` for the current status and the owner steps.
 
 ## License
 

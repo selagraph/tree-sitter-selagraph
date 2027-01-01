@@ -32,13 +32,15 @@
     "parse": "tree-sitter parse",
     "highlight": "tree-sitter highlight",
     "syntaxes": "node tools/generate-syntaxes.mjs",
-    "verify:package": "node tools/verify-package.mjs"
+    "verify:package": "node tools/verify-package.mjs",
+    "verify:install": "node tools/verify-install.mjs"
   },
   "dependencies": {
     "node-addon-api": "^8.0.0",
     "node-gyp-build": "^4.8.0"
   },
   "devDependencies": {
+    "tree-sitter": "^0.25.1",
     "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {

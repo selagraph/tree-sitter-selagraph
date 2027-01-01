@@ -81,6 +81,8 @@ jobs:
           node bindings/node/binding_test.js
       - name: Verify npm package contents
         run: node tools/verify-package.mjs npm
+      - name: Verify clean npm install from the packed tarball
+        run: npm run verify:install
 
   rust:
     name: Rust binding and crate package
@@ -95,6 +97,8 @@ jobs:
         with:
           node-version: 22
       - run: cargo test
+      - name: Verify the crate package builds
+        run: cargo package --allow-dirty
       - name: Verify crates.io package contents
         run: node tools/verify-package.mjs cargo
 

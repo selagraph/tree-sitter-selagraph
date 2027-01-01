@@ -77,3 +77,12 @@ Copy the query files into the language directories:
 Do not open the PR to `zed-industries/extensions` from this repository. The
 owner files it from the Selagraph maintainers' account after creating the
 extension repository.
+
+## Submission record
+
+- Status: **not filed** — owner approval required. The extension repository
+  (`selagraph/zed-selagraph`) and the `zed-industries/extensions` submodule
+  PR are both owner actions.
+- Submission reference: _none yet (record the PR/issue URL here after the
+  owner files it)_.
+- Outcome: _pending_.
