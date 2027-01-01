@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check the declared versions agree
+        run: node tools/check-release-tag.mjs "v$(node -p 'require("./package.json").version')"
       - run: npm ci
       - name: Generate both grammars
         run: |
@@ -44,6 +46,8 @@ jobs:
           node bindings/node/binding_test.js
       - name: Verify npm package contents
         run: node tools/verify-package.mjs npm
+      - name: Verify clean npm install from the packed tarball
+        run: npm run verify:install
 
   rust:
     runs-on: ubuntu-latest
@@ -54,5 +58,7 @@ jobs:
         with:
           node-version: 22
       - run: cargo test
+      - name: Verify the crate package builds
+        run: cargo package --allow-dirty
       - name: Verify crates.io package contents
         run: node tools/verify-package.mjs cargo

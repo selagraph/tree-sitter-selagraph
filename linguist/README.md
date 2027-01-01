@@ -50,3 +50,14 @@ grammar's highlight queries.
 Filing to `github-linguist/linguist` is an external action outside the
 Selagraph organization. The owner approves and performs the filing; this
 dossier is the prepared material only.
+
+## Submission record
+
+- Status: **not filed** — owner approval required.
+- Submission reference: _none yet (record the PR/issue URL here after the
+  owner files it)_.
+- Outcome: _pending_.
+
+The owner resolves the pinned grammar commit (`git rev-parse v0.1.0^{commit}`)
+after the `v0.1.0` release is published and records the result here; see
+`editors/README.md` for the shared owner steps.

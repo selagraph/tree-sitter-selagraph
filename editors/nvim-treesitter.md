@@ -74,3 +74,10 @@ Follow `CONTRIBUTING.md` and the `new_language.md` PR template:
 
 Do not open the pull request from this repository. The owner files it from
 the Selagraph maintainers' account.
+
+## Submission record
+
+- Status: **not filed** — owner approval required.
+- Submission reference: _none yet (record the PR/issue URL here after the
+  owner files it)_.
+- Outcome: _pending_.
