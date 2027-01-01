@@ -1,0 +1,140 @@
+==================
+Mappings, instances, includes and references
+==================
+
+lml "1.0"
+
+namespace rice {
+  prefix rice
+  uri "https://example.org/ns/rice#"
+}
+
+models rice {
+  class Sample {
+    mapping key_value {
+      map documentTitle to: title
+      map documentIdentifier to: identifier
+    }
+    instance paddy: { variety: "indica" }
+    instance milled: { variety: "japonica" }
+    parent = ref:(DocumentContext)
+    labellers = [
+      ref:(SectionLabeller),
+      ref:(SubSectionLabeller)
+    ]
+  }
+
+  mapping Sample json {
+    mass: "mass"
+    moisture: "moistureContent"
+  }
+}
+
+instance DocumentContext {
+  id = "document"
+  name = "DocumentContext"
+}
+
+instance SectionContext < DocumentContext {
+  id = "section"
+}
+
+include "common.lml"
+require "profile/1.0"
+
+---
+
+(source_file
+  (lml_prologue
+    (string))
+  (namespace_declaration
+    (identifier)
+    (namespace_block
+      (namespace_property
+        (identifier))
+      (namespace_property
+        (string))))
+  (models_declaration
+    (identifier)
+    (block
+      (class_declaration
+        (identifier)
+        (block
+          (mapping_declaration
+            (identifier)
+            (block
+              (mapping_line
+                (identifier)
+                (identifier))
+              (mapping_line
+                (identifier)
+                (identifier))))
+          (instance_declaration
+            (identifier)
+            (expression
+              (map_block
+                (block
+                  (declaration
+                    (identifier)
+                    (expression
+                      (string)))))))
+          (instance_declaration
+            (identifier)
+            (expression
+              (map_block
+                (block
+                  (declaration
+                    (identifier)
+                    (expression
+                      (string)))))))
+          (declaration
+            (identifier)
+            (expression
+              (reference_call
+                (identifier))))
+          (declaration
+            (identifier)
+            (expression
+              (list
+                (expression
+                  (reference_call
+                    (identifier)))
+                (expression
+                  (reference_call
+                    (identifier))))))))
+      (mapping_declaration
+        (identifier)
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (string)))
+          (declaration
+            (identifier)
+            (expression
+              (string)))))))
+  (instance_declaration
+    (identifier)
+    (block
+      (declaration
+        (identifier)
+        (expression
+          (string)))
+      (declaration
+        (identifier)
+        (expression
+          (string)))))
+  (instance_declaration
+    (identifier)
+    (type_ref
+      (identifier))
+    (block
+      (declaration
+        (identifier)
+        (expression
+          (string)))))
+  (include_statement
+    (string))
+  (include_statement
+    (string)))

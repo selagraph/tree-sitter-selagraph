@@ -1,11 +1,11 @@
 [package]
 name = "tree-sitter-selagraph"
-description = "Selagraph grammar for tree-sitter"
+description = "Tree-sitter grammars for Selagraph syntax v2 and the Selagraph model language"
 version = "0.1.0"
 authors = ["Selagraph maintainers"]
 license = "MIT"
 readme = "README.md"
-keywords = ["incremental", "parsing", "tree-sitter", "selagraph"]
+keywords = ["incremental", "parsing", "tree-sitter", "selagraph", "grammar"]
 categories = ["parsing", "text-editors"]
 repository = "https://github.com/selagraph/tree-sitter-selagraph"
 edition = "2021"
@@ -13,10 +13,14 @@ autoexamples = false
 
 build = "bindings/rust/build.rs"
 include = [
+    "LICENSE",
     "bindings/rust/*",
     "grammar.js",
     "queries/*",
     "src/*",
+    "selagraph-model/grammar.js",
+    "selagraph-model/queries/*",
+    "selagraph-model/src/*",
     "tree-sitter.json",
     "syntaxes/*",
 ]

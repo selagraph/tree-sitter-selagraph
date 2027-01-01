@@ -1,0 +1,227 @@
+==================
+Document profile: region, profile, fn, projection, config, meta, shorthand
+==================
+
+region rice.limit.title {
+  title: {
+    en: "Limit"
+    fr: "Limite"
+  }
+}
+
+profile rice {
+  class Limit < Requirement {
+    role: section
+    content: {
+      requires: [title, statement]
+      allows: [note, table, formula]
+      title: region(rice.limit.title)
+    }
+  }
+
+  fn rice.fn.percent(m: quantity) -> quantity {
+    convert(m * 100, to: "%")
+  }
+
+  projection mathml { target: "mathml" }
+  projection svg    { target: "svg" }
+
+  surface asciimath {
+    parse: "..."
+    render: "..."
+  }
+
+  template label(m: string) -> string {
+    concat(m, "!")
+  }
+
+  view rice.sample {
+    show: sample-card
+  }
+
+  config {
+    section.refsig: { default: "Clause" }
+  }
+
+  meta {
+    language: string
+    revdate: date
+  }
+
+  shorthand strong: "**"
+}
+
+---
+
+(source_file
+  (region_declaration
+    (identifier)
+    (block
+      (declaration
+        (identifier)
+        (expression
+          (map_block
+            (block
+              (declaration
+                (identifier)
+                (expression
+                  (string)))
+              (declaration
+                (identifier)
+                (expression
+                  (string)))))))))
+  (profile_declaration
+    (identifier)
+    (block
+      (class_declaration
+        (identifier)
+        (type_ref
+          (identifier))
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (type_ref
+                (identifier))))
+          (declaration
+            (identifier)
+            (expression
+              (map_block
+                (block
+                  (declaration
+                    (identifier)
+                    (expression
+                      (list
+                        (expression
+                          (type_ref
+                            (identifier)))
+                        (expression
+                          (type_ref
+                            (identifier))))))
+                  (declaration
+                    (identifier)
+                    (expression
+                      (list
+                        (expression
+                          (type_ref
+                            (identifier)))
+                        (expression
+                          (type_ref
+                            (identifier)))
+                        (expression
+                          (type_ref
+                            (identifier))))))
+                  (declaration
+                    (identifier)
+                    (expression
+                      (call
+                        (identifier)
+                        (argument
+                          (expression
+                            (type_ref
+                              (identifier)))))))))))))
+      (function_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type_ref
+              (identifier))))
+        (type_ref
+          (identifier))
+        (block
+          (call
+            (identifier)
+            (argument
+              (expression
+                (binary_expression
+                  (expression
+                    (type_ref
+                      (identifier)))
+                  (operator)
+                  (expression
+                    (number)))))
+            (argument
+              (identifier)
+              (expression
+                (string))))))
+      (projection_declaration
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (string)))))
+      (projection_declaration
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (string)))))
+      (surface_declaration
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (string)))
+          (declaration
+            (identifier)
+            (expression
+              (string)))))
+      (function_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type_ref
+              (identifier))))
+        (type_ref
+          (identifier))
+        (block
+          (call
+            (identifier)
+            (argument
+              (expression
+                (type_ref
+                  (identifier))))
+            (argument
+              (expression
+                (string))))))
+      (view_declaration
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (type_ref
+                (identifier))))))
+      (named_block
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (map_block
+                (block
+                  (declaration
+                    (identifier)
+                    (expression
+                      (string)))))))))
+      (named_block
+        (identifier)
+        (block
+          (declaration
+            (identifier)
+            (expression
+              (type_ref
+                (identifier))))
+          (declaration
+            (identifier)
+            (expression
+              (type_ref
+                (identifier))))))
+      (shorthand_declaration
+        (identifier)
+        (string)))))

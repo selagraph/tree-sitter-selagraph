@@ -1,0 +1,122 @@
+==================
+Attribute declarations and constraints
+==================
+
+lml "1.0"
+
+models M {
+  class Studio {
+    attribute firing_profile {
+      type FiringProfile
+      values { low, medium, high }
+    }
+    attribute "typed-stage", String
+    attribute obligation, Obligation { cardinality 1 }
+    attribute reference, String { pattern "^ISO [0-9]+$" }
+    attribute kind, String { default = "general" }
+    length: quantity
+    degree-of-milling: quantity?
+  }
+
+  enum GlazeTechnique {
+    definition "Techniques for glazing ceramics"
+    value Celadon {
+      definition "Technique that creates glaze in a pale green color"
+    }
+    value Raku {
+      definition "Technique that creates a crackled glaze"
+    }
+  }
+
+  enum Obligation { normative, informative }
+}
+
+---
+
+(source_file
+  (lml_prologue
+    (string))
+  (models_declaration
+    (identifier)
+    (block
+      (class_declaration
+        (identifier)
+        (block
+          (attribute_declaration
+            (identifier)
+            (attribute_body
+              (attribute_option
+                (identifier)
+                (type_ref
+                  (identifier)))
+              (attribute_option
+                (identifier)
+                (map_block
+                  (block
+                    (enum_member
+                      (identifier))
+                    (enum_member
+                      (identifier))
+                    (enum_member
+                      (identifier)))))))
+          (attribute_declaration
+            (string)
+            (type_ref
+              (identifier)))
+          (attribute_declaration
+            (identifier)
+            (type_ref
+              (identifier))
+            (attribute_body
+              (attribute_option
+                (identifier)
+                (number))))
+          (attribute_declaration
+            (identifier)
+            (type_ref
+              (identifier))
+            (attribute_body
+              (attribute_option
+                (identifier)
+                (string))))
+          (attribute_declaration
+            (identifier)
+            (type_ref
+              (identifier))
+            (attribute_body
+              (attribute_option
+                (identifier)
+                (string))))
+          (declaration
+            (identifier)
+            (expression
+              (type_ref
+                (identifier))))
+          (declaration
+            (identifier)
+            (expression
+              (type_ref
+                (identifier)
+                (cardinality))))))
+      (enum_declaration
+        (identifier)
+        (block
+          (definition
+            (string))
+          (value_declaration
+            (identifier)
+            (block
+              (definition
+                (string))))
+          (value_declaration
+            (identifier)
+            (block
+              (definition
+                (string))))))
+      (enum_declaration
+        (identifier)
+        (block
+          (enum_member
+            (identifier))
+          (enum_member
+            (identifier)))))))
